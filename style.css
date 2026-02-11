@@ -1,0 +1,1308 @@
+/* ==================== RESET & BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+/* ==================== CUORI PIOGGIA ==================== */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ==================== SEZIONE HERO ==================== */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+/* ==================== BUSTA ==================== */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E💕%3C/text%3E%3C/svg%3E") 16 16, pointer;
+    perspective: 1000px;
+}
+
+.envelope.open {
+    cursor: default;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #f8e1e7 0%, #ffd6e0 100%);
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(145deg, #fff0f3 0%, #f8e1e7 100%);
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
+}
+
+.envelope-front::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 80px solid #ffd6e0;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(180deg, #ffd6e0 0%, #f8e1e7 100%);
+    transform-origin: top center;
+    transition: transform 0.6s ease-in-out;
+    z-index: 3;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Sigillo cuore */
+.seal {
+    position: absolute;
+    bottom: -25px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(145deg, #e63946 0%, #c1121f 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 10;
+}
+
+.seal:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(230, 57, 70, 0.7);
+}
+
+.seal-heart {
+    font-size: 28px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.envelope.open .seal {
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* Contenuto interno */
+.envelope-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 180px;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+    z-index: 5;
+}
+
+.envelope.open .envelope-content {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-120px);
+}
+
+/* Istruzioni */
+.instruction {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ffd6e0;
+    text-shadow: 0 2px 10px rgba(255, 214, 224, 0.5);
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.instruction.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* ==================== CARD 3D GRATTABILE ==================== */
+.card-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #fff 0%, #f8f8f8 100%);
+    border-radius: 15px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    border: 3px solid #e63946;
+}
+
+#scratch-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: inherit;
+    z-index: 10;
+    border-radius: 12px;
+}
+
+.envelope.open #scratch-canvas {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='24' font-size='24'%3E🪙%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+.hidden-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(145deg, #fff0f3 0%, #ffe4ec 100%);
+}
+
+.message-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #e63946;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+.yes-button, .no-button {
+    padding: 12px 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+}
+
+.yes-button {
+    background: linear-gradient(145deg, #e63946 0%, #c1121f 100%);
+    box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+}
+
+.no-button {
+    background: linear-gradient(145deg, #6c757d 0%, #495057 100%);
+    box-shadow: 0 5px 20px rgba(108, 117, 125, 0.4);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease, left 0.1s, top 0.1s;
+}
+
+.no-button.escaping {
+    position: fixed;
+    z-index: 9999;
+    transform: none !important;
+}
+
+.yes-button.visible, .no-button.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.yes-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(230, 57, 70, 0.6);
+}
+
+.no-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(108, 117, 125, 0.6);
+}
+
+.yes-button:active, .no-button:active {
+    transform: translateY(0);
+}
+
+/* ==================== MESSAGGIO D'AMORE ==================== */
+.love-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+}
+
+.love-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.love-message h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #e63946;
+    text-shadow: 
+        0 0 10px rgba(230, 57, 70, 0.5),
+        0 0 20px rgba(230, 57, 70, 0.3),
+        0 0 30px rgba(230, 57, 70, 0.2),
+        2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    animation: pulse-love 2s ease-in-out infinite;
+    background: linear-gradient(135deg, rgba(255, 214, 224, 0.95), rgba(255, 240, 245, 0.95));
+    padding: 15px 40px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 3px solid #e63946;
+    box-shadow: 0 10px 40px rgba(230, 57, 70, 0.3);
+}
+
+@keyframes pulse-love {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* ==================== SCROLL HINT ==================== */
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.scroll-hint.visible {
+    opacity: 1;
+}
+
+.scroll-hint p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2rem;
+    color: #ffd6e0;
+}
+
+.scroll-arrow {
+    font-size: 1.5rem;
+    color: #ffd6e0;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ==================== TIMELINE ==================== */
+#timeline {
+    min-height: 100vh;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 50%, #1a1a2e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==================== SFONDO GALLERIA QUADRI ==================== */
+.gallery-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Stile base per tutti i quadri */
+.wall-frame {
+    position: absolute;
+    opacity: 0.4;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: auto;
+}
+
+.wall-frame:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+    z-index: 2;
+}
+
+.wall-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wall-frame img[src=""] {
+    display: none;
+}
+
+.frame-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wall-frame img:not([src=""]) + .frame-placeholder {
+    display: none;
+}
+
+/* CORNICE 1: Dorata Classica */
+.frame-gold {
+    width: 220px;
+    height: 275px;
+    padding: 18px;
+    background: linear-gradient(145deg, #d4a843 0%, #a07c2a 50%, #d4a843 100%);
+    border-radius: 3px;
+    box-shadow: 
+        inset 0 0 10px rgba(0,0,0,0.3),
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 0 3px #8b6914,
+        0 0 0 6px #d4a843;
+}
+
+/* CORNICE 2: Legno Scuro */
+.frame-wood {
+    width: 260px;
+    height: 185px;
+    padding: 14px;
+    background: linear-gradient(145deg, #4a3728 0%, #2d1f14 50%, #4a3728 100%);
+    border-radius: 2px;
+    box-shadow: 
+        inset 0 0 15px rgba(0,0,0,0.5),
+        0 8px 25px rgba(0,0,0,0.6),
+        0 0 0 4px #1a110a;
+}
+
+/* CORNICE 3: Vintage Rosa */
+.frame-vintage {
+    width: 290px;
+    height: 340px;
+    padding: 20px;
+    background: linear-gradient(145deg, #d4a5a5 0%, #c48b8b 50%, #d4a5a5 100%);
+    border-radius: 5px;
+    box-shadow: 
+        inset 0 0 8px rgba(255,255,255,0.3),
+        0 8px 20px rgba(0,0,0,0.4),
+        0 0 0 2px #a06060;
+}
+
+/* CORNICE 4: Elegante Argento */
+.frame-silver {
+    width: 200px;
+    height: 260px;
+    padding: 12px;
+    background: linear-gradient(145deg, #c0c0c0 0%, #808080 50%, #c0c0c0 100%);
+    border-radius: 2px;
+    box-shadow: 
+        inset 0 0 10px rgba(255,255,255,0.5),
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 0 3px #606060,
+        0 0 0 5px #a0a0a0;
+}
+
+/* CORNICE 5: Polaroid */
+.frame-polaroid {
+    width: 200px;
+    height: 260px;
+    padding: 12px 12px 50px 12px;
+    background: #f5f5f5;
+    border-radius: 2px;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.5);
+}
+
+.frame-polaroid::after {
+    content: '💕';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+}
+
+/* CORNICE 6: Dorata Ovale */
+.frame-gold-oval {
+    width: 260px;
+    height: 340px;
+    padding: 22px;
+    background: linear-gradient(145deg, #d4a843 0%, #a07c2a 50%, #d4a843 100%);
+    border-radius: 50%;
+    box-shadow: 
+        inset 0 0 15px rgba(0,0,0,0.3),
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 0 4px #8b6914;
+}
+
+.frame-gold-oval img {
+    border-radius: 50%;
+}
+
+/* CORNICE 7: Rustica */
+.frame-rustic {
+    width: 290px;
+    height: 230px;
+    padding: 12px;
+    background: linear-gradient(145deg, #6b5344 0%, #8b7355 50%, #6b5344 100%);
+    border-radius: 3px;
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.4),
+        0 8px 20px rgba(0,0,0,0.5),
+        0 0 0 3px #3d2e24;
+    border: 2px solid #2a1f17;
+}
+
+/* CORNICE 8: Moderna Nera */
+.frame-modern {
+    width: 275px;
+    height: 385px;
+    padding: 8px;
+    background: #1a1a1a;
+    border-radius: 0;
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.6),
+        0 0 0 2px #333;
+}
+
+/* CORNICE 9: Polaroid Mini */
+.frame-polaroid-mini {
+    width: 230px;
+    height: 260px;
+    padding: 8px 8px 35px 8px;
+    background: #f5f5f5;
+    border-radius: 2px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+.frame-polaroid-mini::after {
+    content: '♥';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: #e63946;
+}
+
+/* CORNICE 10: Barocca */
+.frame-baroque {
+    width: 240px;
+    height: 295px;
+    padding: 28px;
+    background: linear-gradient(145deg, #8b7355 0%, #6b5344 30%, #8b7355 50%, #6b5344 70%, #8b7355 100%);
+    border-radius: 8px;
+    box-shadow: 
+        inset 0 0 20px rgba(212,168,67,0.3),
+        0 12px 35px rgba(0,0,0,0.6),
+        0 0 0 4px #d4a843,
+        0 0 0 8px #6b5344,
+        0 0 0 10px #d4a843;
+}
+
+/* CORNICE 11: Cuore */
+.frame-heart {
+    width: 170px;
+    height: 161px;
+    padding: 25px;
+    background: linear-gradient(145deg, #e63946 0%, #c1121f 100%);
+    clip-path: path('M85,150 C38,105 0,65 0,38 C0,9 18,0 42,0 C60,0 76,16 85,29 C94,16 110,0 128,0 C152,0 170,9 170,38 C170,65 132,105 85,150 Z');
+    box-shadow: 0 8px 25px rgba(230,57,70,0.5);
+}
+
+/* CORNICE 12: Sottile Oro */
+.frame-thin-gold {
+    width: 260px;
+    height: 320px;
+    padding: 6px;
+    background: linear-gradient(145deg, #d4a843 0%, #f0d78c 50%, #d4a843 100%);
+    border-radius: 1px;
+    box-shadow: 
+        inset 0 0 5px rgba(0,0,0,0.2),
+        0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* CORNICE 13: Ornata */
+.frame-ornate {
+    width: 200px;
+    height: 260px;
+    padding: 22px;
+    background: linear-gradient(145deg, #2c1810 0%, #4a2c1a 50%, #2c1810 100%);
+    border-radius: 5px;
+    box-shadow: 
+        inset 0 0 15px rgba(212,168,67,0.2),
+        0 10px 30px rgba(0,0,0,0.5),
+        0 0 0 3px #d4a843,
+        0 0 0 6px #2c1810,
+        0 0 0 8px #a07c2a;
+}
+
+/* CORNICE 14: Minimal Bianca */
+.frame-minimal {
+    width: 190px;
+    height: 240px;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 2px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* CORNICE 15: Pastello Rosa */
+.frame-pastel {
+    width: 215px;
+    height: 260px;
+    padding: 14px;
+    background: linear-gradient(145deg, #ffd6e0 0%, #ffb6c1 50%, #ffd6e0 100%);
+    border-radius: 10px;
+    box-shadow: 
+        inset 0 0 10px rgba(255,255,255,0.5),
+        0 8px 25px rgba(0,0,0,0.3),
+        0 0 0 3px #ff8fa3;
+}
+
+/* CORNICE 16: Antica */
+.frame-antique {
+    width: 260px;
+    height: 340px;
+    padding: 18px;
+    background: linear-gradient(145deg, #8b6914 0%, #5c4510 30%, #8b6914 60%, #5c4510 100%);
+    border-radius: 3px;
+    box-shadow: 
+        inset 0 0 25px rgba(0,0,0,0.4),
+        0 10px 30px rgba(0,0,0,0.6),
+        0 0 0 2px #3d2e0a,
+        0 0 0 5px #a07c2a,
+        0 0 0 7px #3d2e0a;
+}
+
+/* CORNICE 17: Vetro */
+.frame-glass {
+    width: 215px;
+    height: 265px;
+    padding: 12px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+    backdrop-filter: blur(5px);
+    border-radius: 3px;
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 
+        0 8px 32px rgba(0,0,0,0.3),
+        inset 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* CORNICE 18: Oro Mini */
+.frame-gold-mini {
+    width: 230px;
+    height: 270px;
+    padding: 12px;
+    background: linear-gradient(145deg, #d4a843 0%, #f0d78c 50%, #d4a843 100%);
+    border-radius: 2px;
+    box-shadow: 
+        inset 0 0 8px rgba(0,0,0,0.2),
+        0 6px 18px rgba(0,0,0,0.4),
+        0 0 0 2px #8b6914;
+}
+
+/* CORNICE 19: Legno Chiaro */
+.frame-light-wood {
+    width: 235px;
+    height: 275px;
+    padding: 12px;
+    background: linear-gradient(145deg, #c4a67c 0%, #a68b5b 50%, #c4a67c 100%);
+    border-radius: 3px;
+    box-shadow: 
+        inset 0 0 12px rgba(0,0,0,0.2),
+        0 8px 22px rgba(0,0,0,0.4),
+        0 0 0 3px #8b7355;
+}
+
+/* CORNICE 20: Barocca Piccola */
+.frame-baroque-small {
+    width: 260px;
+    height: 295px;
+    padding: 18px;
+    background: linear-gradient(145deg, #6b5344 0%, #8b7355 50%, #6b5344 100%);
+    border-radius: 5px;
+    box-shadow: 
+        inset 0 0 10px rgba(212,168,67,0.2),
+        0 8px 20px rgba(0,0,0,0.5),
+        0 0 0 3px #d4a843,
+        0 0 0 5px #4a3728;
+}
+
+/* CORNICE 21: Cuore Piccolo */
+.frame-heart-small {
+    width: 220px;
+    height: 320px;
+    padding: 15px;
+    background: linear-gradient(145deg, #ff6b7a 0%, #e63946 100%);
+    clip-path: path('M60,107 C27,74 0,47 0,27 C0,7 13,0 29,0 C43,0 53,11 60,20 C67,11 77,0 91,0 C107,0 120,7 120,27 C120,47 93,74 60,107 Z');
+    box-shadow: 0 6px 18px rgba(230,57,70,0.5);
+}
+
+/* CORNICE 22: Elegante */
+.frame-elegant {
+    width: 195px;
+    height: 250px;
+    padding: 14px;
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 3px;
+    border: 3px solid #d4a843;
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(212,168,67,0.1);
+}
+
+.timeline-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 60px;
+    text-shadow: 0 4px 20px rgba(255, 214, 224, 0.3);
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Linea centrale */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #e63946 0%, #4a90a4 50%, #ffd6e0 100%);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* Punto sulla timeline */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(145deg, #e63946 0%, #ff6b7a 100%);
+    border: 4px solid #fff;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+}
+
+.timeline-item.left::before {
+    right: -10px;
+}
+
+.timeline-item.right::before {
+    left: -10px;
+}
+
+.timeline-content {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(230, 57, 70, 0.2);
+}
+
+.timeline-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.timeline-photo {
+    width: 100%;
+    min-height: 150px;
+    height: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+}
+
+.timeline-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s ease;
+}
+
+.photo-placeholder:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.photo-placeholder span {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.photo-placeholder p {
+    font-size: 0.8rem;
+}
+
+.heart-photo {
+    background: linear-gradient(145deg, rgba(230, 57, 70, 0.2) 0%, rgba(74, 144, 164, 0.2) 100%);
+    border: 2px solid rgba(230, 57, 70, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.infinity-heart {
+    font-size: 3rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-content h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.timeline-date {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #4a90a4;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.timeline-description {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* Ultima tappa speciale */
+.timeline-item.final .timeline-content {
+    background: linear-gradient(145deg, rgba(230, 57, 70, 0.15) 0%, rgba(74, 144, 164, 0.15) 100%);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+/* ==================== SEZIONE SORPRESA - ALBERO DELL'AMORE ==================== */
+#surprise {
+    min-height: 100vh;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.surprise-container {
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.surprise-button {
+    padding: 20px 50px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #fff;
+    background: linear-gradient(145deg, #e63946 0%, #c1121f 50%, #e63946 100%);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 
+        0 10px 40px rgba(230, 57, 70, 0.4),
+        0 0 0 4px rgba(255, 214, 224, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    animation: pulseBtn 2s ease-in-out infinite;
+}
+
+@keyframes pulseBtn {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 40px rgba(230, 57, 70, 0.4), 0 0 0 4px rgba(255, 214, 224, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 15px 50px rgba(230, 57, 70, 0.6), 0 0 0 8px rgba(255, 214, 224, 0.4); }
+}
+
+.surprise-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 50px rgba(230, 57, 70, 0.6);
+}
+
+.surprise-button.hidden {
+    display: none;
+}
+
+.btn-icon {
+    font-size: 2rem;
+}
+
+.surprise-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.surprise-content.visible {
+    display: block;
+    opacity: 1;
+}
+
+.love-tree-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Timer dell'amore */
+.love-timer {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    padding: 40px 50px;
+    border-radius: 20px;
+    border: 2px solid rgba(230, 57, 70, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.timer-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #ffd6e0;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 10px rgba(255, 214, 224, 0.5);
+}
+
+.timer-display {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.timer-unit {
+    background: linear-gradient(145deg, #e63946 0%, #c1121f 100%);
+    padding: 15px 20px;
+    border-radius: 15px;
+    min-width: 80px;
+    box-shadow: 0 5px 20px rgba(230, 57, 70, 0.3);
+}
+
+.timer-value {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.timer-label {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timer-since {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    color: #ffd6e0;
+    margin-top: 20px;
+}
+
+/* Albero dell'amore */
+.love-tree {
+    width: 100%;
+    max-width: 750px;
+    margin-top: 20px;
+}
+
+.tree-svg {
+    width: 100%;
+    height: auto;
+    min-height: 500px;
+}
+
+/* Animazioni tronco */
+.tree-trunk {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 2.5s ease-out;
+}
+
+.tree-trunk.animate {
+    stroke-dashoffset: 0;
+}
+
+/* Animazioni rami */
+.branch {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    opacity: 0;
+}
+
+.branch.animate {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition: stroke-dashoffset 1s ease-out, opacity 0.5s ease;
+}
+
+.branch-1.animate { transition-delay: 2s; }
+.branch-2.animate { transition-delay: 2.2s; }
+.branch-3.animate { transition-delay: 2.4s; }
+.branch-4.animate { transition-delay: 2.6s; }
+.branch-5.animate { transition-delay: 2.8s; }
+.branch-6.animate { transition-delay: 3.0s; }
+.branch-7.animate { transition-delay: 3.2s; }
+.branch-8.animate { transition-delay: 3.4s; }
+.branch-9.animate { transition-delay: 3.6s; }
+.branch-10.animate { transition-delay: 3.8s; }
+.branch-11.animate { transition-delay: 4.0s; }
+.branch-12.animate { transition-delay: 4.2s; }
+.branch-13.animate { transition-delay: 4.4s; }
+.branch-14.animate { transition-delay: 4.6s; }
+.branch-15.animate { transition-delay: 4.8s; }
+.branch-16.animate { transition-delay: 5.0s; }
+.branch-17.animate { transition-delay: 5.2s; }
+.branch-18.animate { transition-delay: 5.4s; }
+.branch-19.animate { transition-delay: 5.6s; }
+.branch-20.animate { transition-delay: 5.8s; }
+.branch-21.animate { transition-delay: 6.0s; }
+
+/* Cuori foglie */
+.heart-leaf {
+    opacity: 0;
+    transform-origin: center;
+    animation: none;
+}
+
+.heart-leaf.animate {
+    animation: growHeart 0.8s ease-out forwards, floatHeart 3s ease-in-out infinite;
+}
+
+@keyframes growHeart {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(5deg);
+    }
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #0f0f1a;
+}
+
+footer p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #ffd6e0;
+    margin-bottom: 10px;
+}
+
+.footer-date {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .envelope {
+        width: 280px;
+        height: 190px;
+    }
+    
+    .envelope-content {
+        width: 250px;
+        height: 160px;
+    }
+    
+    .envelope-front::before {
+        border-left: 140px solid transparent;
+        border-right: 140px solid transparent;
+        border-top: 70px solid #ffd6e0;
+    }
+    
+    .message-text {
+        font-size: 1.3rem;
+    }
+    
+    .buttons-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .yes-button, .no-button {
+        padding: 10px 30px;
+        font-size: 1rem;
+    }
+    
+    .timeline-container::before {
+        left: 20px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 20px;
+    }
+    
+    .timeline-item.left,
+    .timeline-item.right {
+        left: 0;
+        text-align: left;
+    }
+    
+    .timeline-item.left::before,
+    .timeline-item.right::before {
+        left: 10px;
+        right: auto;
+    }
+    
+    .timeline-title {
+        font-size: 2.2rem;
+    }
+    
+    .timeline-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    /* Nascondi i quadri su mobile */
+    .gallery-background {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        width: 260px;
+        height: 175px;
+    }
+    
+    .envelope-content {
+        width: 230px;
+        height: 150px;
+    }
+    
+    .envelope-front::before {
+        border-left: 130px solid transparent;
+        border-right: 130px solid transparent;
+        border-top: 65px solid #ffd6e0;
+    }
+    
+    .instruction {
+        font-size: 1.2rem;
+    }
+    
+    .message-text {
+        font-size: 1.1rem;
+    }
+    
+    /* Surprise responsive */
+    .surprise-button {
+        padding: 15px 30px;
+        font-size: 1.4rem;
+    }
+    
+    .timer-display {
+        gap: 8px;
+    }
+    
+    .timer-unit {
+        padding: 10px 12px;
+        min-width: 55px;
+    }
+    
+    .timer-value {
+        font-size: 1.4rem;
+    }
+    
+    .timer-label {
+        font-size: 0.6rem;
+    }
+    
+    .timer-title {
+        font-size: 1.5rem;
+    }
+    
+    .love-timer {
+        padding: 25px 20px;
+    }
+}

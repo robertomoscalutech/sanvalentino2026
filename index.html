@@ -1,0 +1,493 @@
+	<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Per Te, Amore Mio 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Container per la pioggia di cuori -->
+    <div id="hearts-container"></div>
+    
+    <!-- Messaggio d'amore che appare dopo il Sì -->
+    <div id="love-message" class="love-message">
+        <h1>Ti amo mia dolcissima vita 💕</h1>
+    </div>
+
+    <!-- ==================== SEZIONE 1: HERO ==================== -->
+    <section id="hero">
+        <div class="hero-content">
+            <!-- BUSTA ANIMATA -->
+            <div class="envelope-wrapper">
+                <div class="envelope" id="envelope">
+                    <!-- Parte posteriore busta -->
+                    <div class="envelope-back"></div>
+                    
+                    <!-- Contenuto interno (Card 3D) - visibile dopo apertura -->
+                    <div class="envelope-content" id="envelope-content">
+                        <div class="card-3d" id="card3d">
+                            <!-- Layer grattabile (Canvas) -->
+                            <canvas id="scratch-canvas"></canvas>
+                            
+                            <!-- Messaggio nascosto -->
+                            <div class="hidden-message">
+                                <p class="message-text">Vuoi essere il mio<br>San Valentino?</p>
+                                <div class="buttons-container">
+                                    <button id="yes-btn" class="yes-button">Sì 💕</button>
+                                    <button id="no-btn" class="no-button">No 💔</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Parte frontale busta -->
+                    <div class="envelope-front"></div>
+                    
+                    <!-- Flap superiore (si apre) -->
+                    <div class="envelope-flap" id="envelope-flap">
+                        <!-- Sigillo cuore -->
+                        <div class="seal" id="seal">
+                            <span class="seal-heart">❤️</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Istruzioni -->
+                <p class="instruction" id="instruction">Clicca sul cuore per aprire 💌</p>
+            </div>
+        </div>
+        
+        <!-- Freccia scroll -->
+        <div class="scroll-hint" id="scroll-hint">
+            <p>Scorri per la nostra storia</p>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- ==================== SEZIONE 2: TIMELINE ==================== -->
+    <section id="timeline">
+        <!-- SFONDO QUADRI DECORATIVI -->
+        <div class="gallery-background">
+            <!-- FILA ALTA -->
+            <!-- QUADRO 1 - Cornice dorata classica -->
+            <div class="wall-frame frame-gold" style="top: 3%; left: 2%; transform: rotate(-3deg);">
+                <img src="" alt="Ricordo 1">
+                <div class="frame-placeholder">+</div>
+            </div>
+            
+            <!-- QUADRO 2 - Cornice legno scuro -->
+            <div class="wall-frame frame-wood" style="top: 5%; right: 4%; transform: rotate(2deg);">
+                <img src="" alt="Ricordo 2">
+                <div class="frame-placeholder">+</div>
+            </div>
+            
+            <!-- QUADRO 3 - Mini polaroid alta -->
+            <div class="wall-frame frame-polaroid-mini" style="top: 2%; left: 18%; transform: rotate(8deg);">
+                <img src="" alt="Ricordo 3">
+                <div class="frame-placeholder">+</div>
+            </div>
+            
+            <!-- QUADRO 4 - Cornice barocca -->
+            <div class="wall-frame frame-baroque" style="top: 8%; right: 20%; transform: rotate(-4deg);">
+                <img src="" alt="Ricordo 4">
+                <div class="frame-placeholder">+</div>
+            </div>
+
+            <!-- FILA MEDIO-ALTA -->
+            <!-- QUADRO 5 - Cornice vintage rosa -->
+            <div class="wall-frame frame-vintage" style="top: 20%; left: 1%; transform: rotate(4deg);">
+                <img src="ricordo5.jpg" alt="Ricordo 5">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 6 - Cornice elegante argento -->
+            <div class="wall-frame frame-silver" style="top: 22%; right: 2%; transform: rotate(-2deg);">
+                <img src="ricordo6.jpeg" alt="Ricordo 6">
+                <div class="frame-placeholder">+</div>
+            </div>
+            
+            <!-- QUADRO 7 - Cornice cuore -->
+            <div class="wall-frame frame-rustic" style="top: 18%; left: 15%; transform: rotate(-6deg);">
+                <img src="ricordo7.jpg" alt="Ricordo 7">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+			
+            <!-- QUADRO 8 - Cornice sottile oro -->
+            <div class="wall-frame frame-thin-gold" style="top: 25%; right: 18%; transform: rotate(5deg);">
+                <img src="ricordo8.jpeg" alt="Ricordo 8">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+
+            <!-- FILA CENTRALE -->
+            <!-- QUADRO 9 - Polaroid inclinata -->
+            <div class="wall-frame frame-polaroid" style="top: 38%; left: 3%; transform: rotate(-8deg);">
+                <img src="ricordo9.jpg" alt="Ricordo 9">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 10 - Cornice dorata ovale -->
+            <div class="wall-frame frame-gold-oval" style="top: 35%; right: 3%; transform: rotate(3deg);">
+                <img src="ricordo10.jpeg" alt="Ricordo 10">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 11 - Cornice ornata -->
+            <div class="wall-frame frame-ornate" style="top: 35%; left: 19%; transform: rotate(2deg);">
+                <img src="ricordo11.jpeg" alt="Ricordo 11">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 12 - Cornice minimal bianca -->
+            <div class="wall-frame frame-minimal" style="top: 42%; right: 15%; transform: rotate(-5deg);">
+                <img src="ricordo12.jpeg" alt="Ricordo 12">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+
+            <!-- FILA MEDIO-BASSA -->
+            <!-- QUADRO 13 - Cornice rustica -->
+            <div class="wall-frame frame-rustic" style="top: 55%; left: 2%; transform: rotate(5deg);">
+                <img src="ricordo13.jpeg" alt="Ricordo 13">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 14 - Cornice moderna nera -->
+            <div class="wall-frame frame-modern" style="top: 52%; right: 4%; transform: rotate(-3deg);">
+                <img src="ricordo14.jpeg" alt="Ricordo 14">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 15 - Polaroid con cuore -->
+            <div class="wall-frame frame-polaroid" style="top: 52%; left: 16%; transform: rotate(-10deg);">
+                <img src="ricordo15.jpeg" alt="Ricordo 15">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 16 - Cornice rosa pastello -->
+            <div class="wall-frame frame-pastel" style="top: 60%; right: 17%; transform: rotate(7deg);">
+                <img src="ricordo16.jpeg" alt="Ricordo 16">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+
+            <!-- FILA BASSA -->
+            <!-- QUADRO 17 - Cornice antica -->
+            <div class="wall-frame frame-antique" style="top: 72%; left: 1%; transform: rotate(-4deg);">
+                <img src="ricordo17.jpeg" alt="Ricordo 17">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 18 - Cornice vetro -->
+            <div class="wall-frame frame-glass" style="top: 75%; right: 2%; transform: rotate(4deg);">
+                <img src="ricordo18.jpeg" alt="Ricordo 18">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 19 - Mini dorata -->
+            <div class="wall-frame frame-gold-mini" style="top: 70%; left: 14%; transform: rotate(6deg);">
+                <img src="ricordo19.jpeg" alt="Ricordo 19">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 20 - Cornice legno chiaro -->
+            <div class="wall-frame frame-light-wood" style="top: 78%; right: 16%; transform: rotate(-6deg);">
+                <img src="ricordo20.jpeg" alt="Ricordo 20">
+               <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+
+            <!-- FILA FINALE -->
+            <!-- QUADRO 21 - Cornice barocca piccola -->
+            <div class="wall-frame frame-baroque-small" style="top: 88%; left: 3%; transform: rotate(3deg);">
+                <img src="ricordo21.jpeg" alt="Ricordo 21">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 22 - Polaroid finale -->
+            <div class="wall-frame frame-polaroid-mini" style="top: 90%; right: 5%; transform: rotate(-7deg);">
+                <img src="ricordo22.jpeg" alt="Ricordo 22">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 23 - Cornice cuore piccolo -->
+            <div class="wall-frame frame-elegant" style="top: 85%; left: 17%; transform: rotate(-5deg);">
+                <img src="ricordo23.jpg" alt="Ricordo 23">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+            
+            <!-- QUADRO 24 - Cornice elegante finale -->
+            <div class="wall-frame frame-elegant" style="top: 92%; right: 18%; transform: rotate(4deg);">
+                <img src="ricordo24.jpeg" alt="Ricordo 24">
+                <!-- <div class="frame-placeholder">+</div> -->
+            </div>
+        </div>
+
+        <h2 class="timeline-title">La Nostra Storia 💕</h2>
+        
+        <div class="timeline-container">
+            <!-- TAPPA 1: Primo incontro -->
+            <div class="timeline-item left">
+                <div class="timeline-content" data-aos="fade-right">
+                    <div class="timeline-icon">👀✨</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div>
+                        <!-- <img src="foto1.jpg" alt="Primo incontro"> -->
+                    </div>
+                    <h3>Primo Incontro</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 Data da inserire</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">Descrivi qui il momento magico in cui vi siete incontrati per la prima volta...</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 2: Primo bacio -->
+            <div class="timeline-item right">
+                <div class="timeline-content" data-aos="fade-left">
+                    <div class="timeline-icon">💋</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div>
+                        <!-- <img src="foto2.jpg" alt="Primo bacio"> -->
+                    </div>
+                    <h3>Primo Bacio</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 Data da inserire</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">Il momento in cui il cuore ha battuto più forte...</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 3: Casa nostra -->
+            <div class="timeline-item left">
+                <div class="timeline-content" data-aos="fade-right">
+                    <div class="timeline-icon">🏠</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <!-- <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div> -->
+                        <img src="foto3.jpeg" alt="Casa nostra">
+                    </div>
+                    <h3>Casa Nostra</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 28/12/2023</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">Il giorno in cui abbiamo iniziato a costruire il nostro nido...</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 4: Prima vacanza -->
+            <div class="timeline-item right">
+                <div class="timeline-content" data-aos="fade-left">
+                    <div class="timeline-icon">✈️🏖️</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <!--<div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div> -->
+                        <img src="foto4.jpeg" alt="Prima vacanza">
+                    </div>
+                    <h3>Prima Vacanza</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 18/08/2024</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">La nostra prima vacanza insieme a Giulianova.. facevo fativa a crederci, siamo partiti insieme per una settimana al mare, il paradiso ❤️</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 5: Primo Natale -->
+            <div class="timeline-item left">
+                <div class="timeline-content" data-aos="fade-right">
+                    <div class="timeline-icon">🎄</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <!-- <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div> -->
+                        <img src="foto5.jpeg" alt="Primo Natale">
+                    </div>
+                    <h3>Primo Natale</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 25/12/2024</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">Il nostro primo natale insieme, qui siamo andati a guidonia e ci siamo fatti questa foto sotto l'albero di natale<br> Siamo perfetti non trovi? ❤️ </p>
+                </div>
+            </div>
+
+            <!-- TAPPA 6: Seconda vacanza -->
+            <div class="timeline-item right">
+                <div class="timeline-content" data-aos="fade-left">
+                    <div class="timeline-icon">🌍</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <!-- <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div> -->
+                        <img src="foto6.jpeg" alt="Seconda vacanza">
+                    </div>
+                    <h3>Avventura a Firenze</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 27/12/2024</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">Esplorando il mondo mano nella mano...</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 7: Athena -->
+            <div class="timeline-item left">
+                <div class="timeline-content" data-aos="fade-right">
+                    <div class="timeline-icon">🐕❤️</div>
+                    <div class="timeline-photo">
+                        <!-- MODIFICA QUI: sostituisci src con la tua foto -->
+                        <!-- <div class="photo-placeholder">
+                            <span>+</span>
+                            <p>Aggiungi foto</p>
+                        </div> -->
+                        <img src="foto7.jpeg" alt="Athena">
+                    </div>
+                    <h3>Athena</h3>
+                    <!-- MODIFICA QUI: inserisci la data -->
+                    <span class="timeline-date">📅 Data da inserire</span>
+                    <!-- MODIFICA QUI: inserisci la descrizione -->
+                    <p class="timeline-description">L'arrivo della nostra piccola pelosetta...</p>
+                </div>
+            </div>
+
+            <!-- TAPPA 8: E molto altro ancora -->
+            <div class="timeline-item right final">
+                <div class="timeline-content" data-aos="fade-left">
+                    <div class="timeline-icon">💕∞</div>
+                    <div class="timeline-photo heart-photo">
+                        <div class="infinity-heart">♾️💕</div>
+                    </div>
+                    <h3>E Molto Altro Ancora...</h3>
+                    <span class="timeline-date">Il nostro futuro insieme</span>
+                    <p class="timeline-description">Questa è solo l'inizio della nostra storia... Ci aspettano ancora mille avventure, mille risate, mille momenti da vivere insieme. Ti amo! ❤️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEZIONE 3: SORPRESA - ALBERO DELL'AMORE ==================== -->
+    <section id="surprise">
+        <div class="surprise-container">
+            <button id="surprise-btn" class="surprise-button">
+                <span class="btn-icon">🎁</span>
+                <span class="btn-text">Clicca per una Sorpresa</span>
+            </button>
+            
+            <div class="surprise-content" id="surprise-content">
+                <div class="love-tree-container">
+                    <!-- Timer dell'amore -->
+                    <div class="love-timer" id="love-timer">
+                        <h3 class="timer-title">Il Nostro Amore Cresce Da</h3>
+                        <div class="timer-display">
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-years">0</span>
+                                <span class="timer-label">Anni</span>
+                            </div>
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-months">0</span>
+                                <span class="timer-label">Mesi</span>
+                            </div>
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-days">0</span>
+                                <span class="timer-label">Giorni</span>
+                            </div>
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-hours">0</span>
+                                <span class="timer-label">Ore</span>
+                            </div>
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-minutes">0</span>
+                                <span class="timer-label">Minuti</span>
+                            </div>
+                            <div class="timer-unit">
+                                <span class="timer-value" id="timer-seconds">0</span>
+                                <span class="timer-label">Secondi</span>
+                            </div>
+                        </div>
+                        <p class="timer-since">Dal 26 Marzo 2024 💕</p>
+                    </div>
+                    
+                    <!-- Albero dell'amore -->
+                    <div class="love-tree" id="love-tree">
+                        <svg viewBox="0 0 600 700" class="tree-svg" id="tree-svg">
+                            <!-- Terreno -->
+                            <ellipse cx="300" cy="680" rx="180" ry="25" fill="#2d1f14" opacity="0.5"/>
+                            
+                            <!-- Tronco (si disegna progressivamente) -->
+                            <path id="trunk" class="tree-trunk" d="M300,680 Q300,580 295,500 Q290,420 300,350 Q305,280 300,220" 
+                                  stroke="#4a3728" stroke-width="28" fill="none" stroke-linecap="round"/>
+                            
+                            <!-- Rami principali -->
+                            <g id="branches" class="tree-branches">
+                                <!-- Livello basso -->
+                                <path class="branch branch-1" d="M300,500 Q240,460 160,440" stroke="#4a3728" stroke-width="12" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-2" d="M300,500 Q360,460 440,440" stroke="#4a3728" stroke-width="12" fill="none" stroke-linecap="round"/>
+                                <!-- Sub-rami livello basso -->
+                                <path class="branch branch-3" d="M200,460 Q170,430 130,420" stroke="#4a3728" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-4" d="M400,460 Q430,430 470,420" stroke="#4a3728" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Livello medio-basso -->
+                                <path class="branch branch-5" d="M300,420 Q220,370 120,350" stroke="#4a3728" stroke-width="10" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-6" d="M300,420 Q380,370 480,350" stroke="#4a3728" stroke-width="10" fill="none" stroke-linecap="round"/>
+                                <!-- Sub-rami -->
+                                <path class="branch branch-7" d="M180,380 Q150,350 100,330" stroke="#4a3728" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-8" d="M420,380 Q450,350 500,330" stroke="#4a3728" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Livello medio -->
+                                <path class="branch branch-9" d="M300,350 Q200,290 100,260" stroke="#4a3728" stroke-width="9" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-10" d="M300,350 Q400,290 500,260" stroke="#4a3728" stroke-width="9" fill="none" stroke-linecap="round"/>
+                                <!-- Sub-rami -->
+                                <path class="branch branch-11" d="M160,300 Q130,270 80,250" stroke="#4a3728" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-12" d="M440,300 Q470,270 520,250" stroke="#4a3728" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Livello medio-alto -->
+                                <path class="branch branch-13" d="M300,290 Q230,240 140,200" stroke="#4a3728" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-14" d="M300,290 Q370,240 460,200" stroke="#4a3728" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                <!-- Sub-rami -->
+                                <path class="branch branch-15" d="M200,230 Q170,200 120,180" stroke="#4a3728" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-16" d="M400,230 Q430,200 480,180" stroke="#4a3728" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Livello alto -->
+                                <path class="branch branch-17" d="M300,240 Q250,190 180,150" stroke="#4a3728" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-18" d="M300,240 Q350,190 420,150" stroke="#4a3728" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Cima centrale -->
+                                <path class="branch branch-19" d="M300,220 Q300,160 300,100" stroke="#4a3728" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-20" d="M300,150 Q270,120 230,90" stroke="#4a3728" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <path class="branch branch-21" d="M300,150 Q330,120 370,90" stroke="#4a3728" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            </g>
+                            
+                            <!-- Container per i cuori/foglie -->
+                            <g id="hearts-leaves"></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Con tutto il mio amore 💕</p>
+        <p class="footer-date">San Valentino 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
